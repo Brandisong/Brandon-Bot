@@ -9,7 +9,7 @@ load_dotenv()
 TOKEN = getenv("DISCORD_TOKEN")
 
 # Help command list
-help_list = ["!help", "!hello", "!echo [message]", "!daily_wisdom", "!fortune", "!random_quran", "!wordle", "!wordle_hidden",
+help_list = ["!help", "!hello", "!echo [message]", "!daily_wisdom", "!fortune", "!random_quran", "!wordle", "!wordle_show",
              "!aura [@user] [optional: points to add]"]
 help_list.sort()
 
@@ -78,12 +78,12 @@ async def on_message(message):
         await message.channel.send(commands.random_quran())
     
     # !wordle_hidden - Same as above but hides it as a spoiler
-    elif message.content.startswith("!wordle_hidden"):
-        await message.channel.send("||" + commands.wordle() + "||")
+    elif message.content.startswith("!wordle_show"):
+        await message.channel.send(commands.wordle().strip())
     
     # !wordle - Returns a random valid wordle word
     elif message.content.startswith("!wordle"):
-        await message.channel.send(commands.wordle())
+        await message.channel.send(f"||{commands.wordle().strip()}||")
 
     # # !ask_brandon - Prompts a small local LLM (disabled as it's a work in progress)
     # elif message.content.startswith("!ask_brandon"):
