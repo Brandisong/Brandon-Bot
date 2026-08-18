@@ -4,12 +4,14 @@ from dotenv import load_dotenv
 import commands # My own command library - for most mid-sized commands
 # import ai # Also my own library - for LLM prompting
 
+# TODO: Make function to scrape wordle history and average wordle scores
+
 # Load token
 load_dotenv()
 TOKEN = getenv("DISCORD_TOKEN")
 
 # Help command list
-help_list = ["!help", "!hello", "!echo [message]", "!daily_wisdom", "!fortune", "!random_quran", "!wordle", "!wordle_show",
+help_list = ["!help", "!hello", "!echo [message]", "!daily_wisdom", "!fortune", "!random_quran", "!wordle [optional: x times]", "!wordle_show",
              "!aura [@user] [optional: points to add]"]
 help_list.sort()
 
@@ -83,7 +85,22 @@ async def on_message(message):
     
     # !wordle - Returns a random valid wordle word
     elif message.content.startswith("!wordle"):
-        await message.channel.send(f"||{commands.wordle().strip()}||")
+        # Check to see if there's a number for multiple calls
+        try:
+            num_calls = int(message.content[7:])
+            # Limit to 50 words
+            if num_calls > 50:
+                num_calls = 50
+            # Send [x] number of words
+            response: str = "||"
+            for x in range(num_calls):
+                response += commands.wordle().strip() + "\n"
+            response = response[:-2] + "||"
+            await message.channel.send(response)
+        
+        # No number detected - send one random word
+        except:
+            await message.channel.send(f"||{commands.wordle().strip()}||")
 
     # # !ask_brandon - Prompts a small local LLM (disabled as it's a work in progress)
     # elif message.content.startswith("!ask_brandon"):
