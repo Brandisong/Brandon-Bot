@@ -95,7 +95,7 @@ async def on_message(message):
             response: str = "||"
             for x in range(num_calls):
                 response += commands.wordle().strip() + "\n"
-            response = response[:-2] + "||"
+            response = response[:-1] + "||"
             await message.channel.send(response)
         
         # No number detected - send one random word
