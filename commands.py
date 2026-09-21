@@ -112,3 +112,27 @@ def aura(content: str) -> str:
 
     # Return the message displaying their new aura count
     return f"<@{target_user}> now has {total_aura} aura points"
+
+
+# Get Wordle summary and calculate averages for users
+# def wordle_average(content: str) -> str:
+#     # Scrape Wordle summary for scores and user IDs
+#     # Group 1: number of guesses
+#     # Group 2: user ID
+#     matches: list[tuple] = re.findall(r"(\d|[X])\/6: <@(\d+)>", content)
+
+#     if matches == None:
+#         print("Error: no matches found")
+#         return ""
+
+#     # Iterate over each match, calculate new avg and save it
+#     for groups in matches:
+#         id = groups[0]
+#         score = groups[1]
+
+#         # Get userdata
+#         # TODO: Make functions to do this across functions
+
+#         # new_average = (old_average * (n-1) + new_value) / n
+
+    

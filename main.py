@@ -41,6 +41,10 @@ async def on_message(message):
     # Attempted command - log message
     print(f"{message.author}: {message.content}")
 
+    # Give a special message for my sweetie
+    if message.author.id == 599571670679945226:
+        await message.channel.send(":heart:")
+
     # COMMANDS
     # !help - List possible commands
     if message.content.startswith("!help"):
@@ -110,6 +114,12 @@ async def on_message(message):
     # !aura - Store and display aura points
     elif message.content.startswith("!aura"):
         await message.channel.send(commands.aura(message.content))
+
+    # Use Wordle summary to calculate and store averages for each user
+    # Check if from the Wordle bot
+    # if message.author.id == 1211781489931452447 & message.content.startswith("Your group"):
+    #     print("")
+    #     commands.wordle_average(message.content)
 
 
 # Run the bot
