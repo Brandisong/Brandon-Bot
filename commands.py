@@ -117,7 +117,7 @@ def aura(content: str) -> str:
 
 # Gives a random question from the list of questions
 def question() -> str:
-    return get_random_line(WORDLE_PATH)
+    return get_random_line(QUESTION_PATH)
 
 
 # Get Wordle summary and calculate averages for users
