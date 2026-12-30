@@ -12,7 +12,7 @@ TOKEN = getenv("DISCORD_TOKEN")
 
 # Help command list
 help_list = ["!help", "!hello", "!echo [message]", "!daily_wisdom", "!fortune", "!random_quran", "!wordle [optional: x times]", "!wordle_show",
-             "!aura [@user] [optional: points to add]"]
+             "!aura [@user] [optional: points to add]", "!question [optional: x times]"]
 help_list.sort()
 
 # Set up the client
