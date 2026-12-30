@@ -8,7 +8,7 @@ USERDATA_PATH = Path("./userdata.json")
 QUOTE_PATH = Path("./assets/quotes.txt")
 QURAN_PATH = Path("./assets/quran")
 WORDLE_PATH = Path("./assets/wordle_words.txt")
-QUESTION_PATH = Path(".assets/questions.txt")
+QUESTION_PATH = Path("./assets/questions.txt")
 
 
 # Envelop text in code block for formatting
