@@ -8,6 +8,7 @@ USERDATA_PATH = Path("./userdata.json")
 QUOTE_PATH = Path("./assets/quotes.txt")
 QURAN_PATH = Path("./assets/quran")
 WORDLE_PATH = Path("./assets/wordle_words.txt")
+QUESTION_PATH = Path(".assets/questions.txt")
 
 
 # Envelop text in code block for formatting
@@ -112,6 +113,11 @@ def aura(content: str) -> str:
 
     # Return the message displaying their new aura count
     return f"<@{target_user}> now has {total_aura} aura points"
+
+
+# Gives a random question from the list of questions
+def question() -> str:
+    return get_random_line(WORDLE_PATH)
 
 
 # Get Wordle summary and calculate averages for users

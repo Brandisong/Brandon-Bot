@@ -121,6 +121,24 @@ async def on_message(message):
     #     print("")
     #     commands.wordle_average(message.content)
 
+    # !question - Returns a random question from a big list
+    elif message.content.startswith("!question"):
+        # Check to see if there's a number for multiple calls
+        try:
+            num_calls = int(message.content[9:])
+            # Limit to 50 questions
+            if num_calls > 50:
+                num_calls = 50
+            # Send [x] number of questions
+            response: str = ""
+            for x in range(num_calls):
+                response += commands.question().strip() + "\n"
+            await message.channel.send(response)
+        
+        # No number detected - send one random question
+        except:
+            await message.channel.send(f"{commands.question().strip()}")
+
 
 # Run the bot
 client.run(TOKEN)
